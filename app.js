@@ -55,7 +55,7 @@ const LOCALES_SAO = [
   { id: "la_plata", nombre: "La Plata", tipo: "local", formLabel: "Sao La Plata - Calle 11 1051", zona: "bsas", direccion: "Calle 11 1051, La Plata", lat: -34.91825, lng: -57.95315, pat: /la plata|calle 11 1051/ },
   { id: "madero", nombre: "Madero", tipo: "local", formLabel: "Sao Madero - Pierina Dealessi & Boulevard Rosario Vera Peñaloza", zona: "bsas", direccion: "Pierina Dealessi y Blvd. Rosario Vera Peñaloza, Puerto Madero, CABA", lat: -34.61885, lng: -58.36245, pat: /madero|dealessi|penaloza/ },
   { id: "palmas_del_pilar", nombre: "Palmas del Pilar", tipo: "local", formLabel: "Sao Palmas del Pilar - Las Magnolias 757", zona: "bsas", direccion: "Las Magnolias 757 (Palmas del Pilar), Pilar", lat: -34.44815, lng: -58.87125, pat: /pilar|magnolias 757/ },
-    { id: "caballito", nombre: "Caballito", tipo: "local", formLabel: "Sao Caballito - Juan Bautista Alberdi 902", zona: "bsas", direccion: "Juan Bautista Alberdi 902, Caballito, CABA", lat: -34.62294896907457, lng: -58.4410912332943, pat: /caballito|alberdi 902/ }
+  { id: "caballito", nombre: "Caballito", tipo: "local", formLabel: "Sao Caballito - Juan Bautista Alberdi 902", zona: "bsas", direccion: "Juan Bautista Alberdi 902, Caballito, CABA", lat: -34.62294896907457, lng: -58.4410912332943, pat: /caballito|alberdi 902/ }
 ];
 
 // ---------------------------------------------------------------- estado global
@@ -86,6 +86,41 @@ function sinTildes(s) { return String(s == null ? "" : s).normalize("NFD").repla
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 function dormir(ms) { return new Promise(r => setTimeout(r, ms)); }
 function fmtFecha(d) { return d ? d.toLocaleDateString("es-AR") : "-"; }
+
+const NOMBRES_FEM = new Set([
+  "abigail", "miranda", "marian", "luna", "may", "maricarmen", "hannah", "sarah", "joselyn", "mayte", "katherin", "lua", "allison", "huilen", "mora", "magaly", "malen", "jilary", "juliet", "melina", "sasha", "angie", "yenifer", "nicol", "abril","adamari","agostina","agustina","ailen","ailin","aimara","alana","alazne","alba","alejandra","alice","alicia","allinson","alma","aluhe","amalia","amancay","amanda","ambar","amelia","ameli","amelie","amparo","ana","anabel","anabella","anahi","analia","andrea","angela","angeles","angelica","angelina","antonella","antonia","araceli","ariadna","ariana","arlen","astrid","avril","ayelen","aylen","aylin","azul","barbara","beatriz","belen","berenice","betsavet","bianca","blanca","brenda","brisa","briseis","camila","candela","caren","carina","carla","carmela","carmen","carolina","catalina","cecilia","celene","celeste","celia","chiara","cintia","clara","clarisa","claudia","conni","constanza","coral","cristal","cristina","dafne","daiana","dailyn","dalma","damaris","daniela","debora","delfina","denise","denisse","desiree","diana","dolores","edith","elena","eliana","elisa","elisabeth","elizabeth","eloisa","elvira","ema","emilia","emiliana","emily","emma","erica","erika","esmeralda","estefania","estela","ester","esther","eugenia","eva","evangelina","evelin","evelyn","fabiana","fatima","federica","felicitas","fernanda","fiorella","flavia","florencia","francisca","gabriela","geisberly","gemma","genesis","georgina","geraldine","gianella","gianina","gisela","giselle","gloria","graciela","guadalupe","helena","ilda","ines","ingrid","irene","iris","irupe","isabel","isabella","isadora","itati","ivana","ivonne","jacquelin","jacqueline","jade","jazmin","jennifer","jesica","jessica","jhaimary","jimena","joana","jocelyn","johana","josefina","juana","judith","julia","juliana","julieta","julieth","justina","karen","karina","katherine","katia","kiara","kimey","lara","laura","leila","leonor","leticia","lia","lidia","lihuen","liliana","lina","lisa","liz","lizz","lola","loreley","lorena","lourdes","lucia","luciana","lucila","lucrecia","luisana","luisina","lujan","lupe","luz","macarena","magali","magdalena","maia","mailen","maite","malena","manon","manuela","mar","marcela","margarita","maria","mariana","marianela","mariangeles","mariel","mariela","marilina","marilyn","marina","marine","marion","marisa","marisol","marlene","marta","martina","mary","marysol","maylen","mayra","megan","melani","melanie","melany","melina","melisa","melissa","melody","mercedes","mia","mical","micaela","michelle","milagros","millaray","miriam","mirta","monica","morena","nadia","nadine","nair","nancy","naomi","natali","natalia","nataly","natasha","nerea","nicole","noelia","noemi","nora","norma","nur","olga","olivia","oriana","ornella","paloma","pamela","paola","patricia","paula","paulina","paz","pia","pilar","priscila","rafaela","raquel","rebeca","regina","renata","rocio","romina","rosa","rosana","rosario","roxana","rubhy","ruth","sabrina","salome","samanta","samantha","sandra","sara","selena","selene","serena","sharon","sheila","shirley","silvana","silvia","silvina","sofia","sol","solange","soledad","sonia","sophie","stefania","stella","susana","tamara","tania","tatiana","teresa","thiara","tiara","trinidad","uma","valentina","valeria","vanesa","vanessa","vera","veronica","victoria","violeta","virginia","viviana","wanda","wendy","ximena","yael","yanet","yanina","yasmin","yazmin","yesica","yolanda","zoe","zohe"
+]);
+
+const NOMBRES_MASC = new Set([
+  "aaron","abel","abraham","adan","adrian", "george", "jhoan", "agustin","alan", "ayrton","alberto","alejandro","alejo", "demian", "esequiel", "elian", "wilian", "lionel", "roque", "nicanor", "lian", "alex", "alexander","alexis", "viktor", "ivo", "alfonso","alfredo","alonso","alvaro","amadeo","andres","andrey","angel","anibal","antonio","arian","ariel","armando","arnaldo","aron","arturo","augusto","aurelio","axel","baltazar","bautista","benjamin","bernardo","blas","blass","braian","brandon","brian","bruno","bryan","camilo","carlos","carmelo","casimiro","catriel","cayetano","cesar","christian","ciro","claudio","clemente","conrado","constantino","cristhian","cristian","cristobal","damian","daniel","dante","dario","david","deivi","diego","dylan","edgar","edgardo","eduardo","elias","eliseo","emanuel","emerson","emiliano","emilio","emmanuel","eneas","enrique","enzo","eric","erick","ernesto","esteban","eugenio","ezequiel","fabian","fabricio","facundo","federico","felipe","felix","fenix","fermin","fernando","flavio","francisco","franco","gabriel","gael","gaspar","gaston","genaro","gerardo","geremias","german","gian","gianluca","gonzalo","gregorio","guillermo","gustavo","hector","hernan","horacio","hugo","ian","ignacio","inaki","isaias","ismael","ivan","jacinto","jacobo","jaime","jairo","javier","jeremias","jeronimo","jesus","joaquin","joel","jonas","jonatan","jonathan","jorge","jose","josue","juan","julian","julio","keith","kevin","killian","lautaro","leandro","leon","leonardo","leonel","liam","lisandro","lorenzo","luca","lucas","luciano","luis","lukas","manuel","marcelo","marcos","mariano","mario","martin","mateo","matias","mauricio","mauro","max","maximiliano","maximo","michael","miguel","milton","nahuel","naim","natanael","nehuen","nestor","nicolas","noah","norberto","octavio","omar","orlando","oscar","osvaldo","pablo","patricio","pedro","rafael","ramiro","ramon","raul","renzo","ricardo","roberto","rodolfo","rodrigo","rogelio","roman","ruben","salvador","samuel","santiago","santino","santos","saul","sebastian","sergio","simon","tadeo","teo","thiago","thomas","tiago","tobias","tomas","ulises","uriel","valentin","valentino","vicente","victor","vladimir","walter","william","xavier"
+]);
+
+const NOMBRES_NEUTROS = new Set(["aike", "cruz", "francis", "quimey", "rene", "valen"]);
+
+const APELLIDOS_EN_AO = new Set([
+  "acosta","aguilera","aguirre","alarcon","alfaro","almada","almeida","alonso","altamirano","alvarenga","amaya","andrada","andrade","aranda","araujo","arce","arevalo","arias","arroyo","avellaneda","avila","ayala","baez","barrera","barreto","barrios","basso","bautista","becerra","benitez","bermudez","blanco","bogado","bonilla","bordón","bordon","bravo","brito","britez","bueno","bustamante","bustos","caballero","cabrera","caceres","calderon","camacho","campos","cano","cardenas","cardozo","carrizo","casco","castano","castillo","castro","ceballos","centurion","cerda","chamorro","chavez","cisneros","colman","contreras","cordoba","coria","cornejo","coronado","correa","costa","crespo","cuellar","cuello","delgado","diaz","dominguez","duarte","escobar","espinosa","espinoza","esquivel","estrada","farfan","farias","fernandez","ferreira","ferreyra","figueroa","flores","franco","fuentes","galarza","gallardo","gallego","galvan","gamarra","garcia","garrido","gauto","gimenez","godoy","gomez","gonzalez","guerra","guerrero","guevara","gutierrez","guzman","heredia","hernandez","herrera","hidalgo","ibanez","ibarra","iglesias","insaurralde","jara","jimenez","juarez","lara","ledesma","leguizamon","leiva","leon","lescano","leyva","lima","lopez","lozano","lucero","lugo","luna","maciel","maldonado","mansilla","marquez","martinez","medina","mendez","mendoza","mercado","merlo","miranda","molina","montenegro","montero","montes","montoya","mora","morales","moreno","moya","munoz","navarro","nieto","nieva","nievas","nunez","ocampo","ochoa","ojeda","oliva","olivera","olmedo","ortega","ortiz","osorio","oviedo","pacheco","padilla","paez","palacios","palma","paredes","parra","paz","pedraza","pena","peralta","pereira","pereyra","perez","pineda","pino","pinto","ponce","portillo","pozo","prieto","quinteros","quiroga","ramirez","ramos","rey","reyes","rios","rivas","rivera","rivero","robledo","robles","rocha","rodriguez","rojas","roldan","roman","romero","rosales","rosas","rossi","ruiz","russo","saavedra","salas","salazar","salcedo","salgado","salinas","sanabria","sanchez","sandoval","santana","santillan","santos","sarmiento","segovia","sepulveda","serrano","silva","silvera","solis","soria","sosa","soto","suarez","tapia","tejada","toledo","torres","trejo","trujillo","uribe","valdez","valencia","valenzuela","vallejo","vallejos","varela","vargas","vazquez","vega","velazquez","velez","vera","vergara","vidal","villalba","villalobos","villanueva","villarreal","villegas","yanez","zamora","zapata","zarate","zuniga"
+]);
+
+function inferirGenero(nombreCompleto) {
+  const partes = sinTildes(nombreCompleto).replace(/[^a-z\s]/g, "").split(/\s+/).filter(Boolean);
+  if (!partes.length) return "sin_determinar";
+
+  // 1. Busca coincidencia exacta en el diccionario en CUALQUIER posición (ej: "Lopez Camila" o "Camila Lopez")
+  for (const n of partes) {
+    if (NOMBRES_NEUTROS.has(n)) continue;
+    if (NOMBRES_FEM.has(n)) return "femenino";
+    if (NOMBRES_MASC.has(n)) return "masculino";
+  }
+
+  // 2. Fallback por terminación -a / -o ignorando apellidos frecuentes terminados en -a / -o
+  for (const n of partes) {
+    if (n.length < 4 || NOMBRES_NEUTROS.has(n) || APELLIDOS_EN_AO.has(n)) continue;
+    if (n.endsWith("a") && !/(luca|borja|ezra|noa|mika|sasha)$/.test(n)) return "femenino";
+    if (n.endsWith("o") && !/(rocio|amparo|consuelo|rosario|socorro)$/.test(n)) return "masculino";
+  }
+
+  return "sin_determinar";
+}
 
 function toast(msg, error) {
   const t = $("toast");
@@ -734,6 +769,7 @@ function construirPersonas() {
       p.sector = "locales";
     }
 
+    p.genero = inferirGenero(p.nombre);
     p.zona = zonaDe(p.contacto, p.dir, p.locales);
     p.geoZona = geoZona(p.zona, p.dir);
     p.geoKey = p.dir ? claveGeo(p.dir, p.geoZona, p.contacto) : "";
@@ -983,6 +1019,7 @@ function leerFiltros() {
   return {
     texto: sinTildes(v("mapSearchInput")), area: v("mapAreaFilter"), zona: v("mapZonaFilter"), local: v("mapLocalFilter"),
     cerca: v("mapCercaFilter"), radio: parseFloat(v("mapRadioFilter")) || 3, puesto: v("mapPuestoFilter"), exp: v("mapExpFilter"),
+    genero: v("mapGeneroFilter"),
     estudia: sinTildes(v("mapEstudiaFilter")), trabaja: sinTildes(v("mapTrabajaFilter")), b1: sinTildes(v("mapB1Filter")),
     fechaDesde: v("mapFechaDesde"),
     fechaHasta: v("mapFechaHasta"),
@@ -1009,6 +1046,7 @@ function filtrarMapa() {
     if (F.local !== "todos" && !p.localesIds.includes(F.local)) continue;
     if (F.puesto !== "todos" && p.puesto !== F.puesto) continue;
     if (F.exp !== "todas" && p.exp !== F.exp) continue;
+    if (F.genero && F.genero !== "todos" && p.genero !== F.genero) continue;
     if (F.estudia !== "todos" && sinTildes(p.estudia) !== F.estudia) continue;
     if (F.trabaja !== "todos" && sinTildes(p.trabaja) !== F.trabaja) continue;
     if (F.b1 !== "todos" && p.b1 !== F.b1) continue;
@@ -1234,6 +1272,7 @@ function cerrarDetalleLocal() {
 function limpiarFiltrosDetalleLocal() {
   if ($("localDetalleModo")) $("localDetalleModo").value = "eligieron";
   if ($("localDetalleEstado")) $("localDetalleEstado").value = "activos";
+  if ($("localDetalleGenero")) $("localDetalleGenero").value = "todos";
   if ($("localDetalleExp")) $("localDetalleExp").value = "todas";
   if ($("localDetalleB1")) $("localDetalleB1").value = "todos";
   if ($("localDetalleEdadMin")) $("localDetalleEdadMin").value = "";
@@ -1255,6 +1294,7 @@ function renderDetalleLocal() {
 
   const modo = $("localDetalleModo") ? $("localDetalleModo").value : "eligieron";
   const estadoFiltro = $("localDetalleEstado") ? $("localDetalleEstado").value : "activos";
+  const generoFiltro = $("localDetalleGenero") ? $("localDetalleGenero").value : "todos";
   const expFiltro = $("localDetalleExp") ? $("localDetalleExp").value : "todas";
   const b1Filtro = $("localDetalleB1") ? sinTildes($("localDetalleB1").value) : "todos";
   const edadMin = parseInt($("localDetalleEdadMin") ? $("localDetalleEdadMin").value : "", 10) || 0;
@@ -1268,6 +1308,7 @@ function renderDetalleLocal() {
     } else if (estadoFiltro !== "todos" && p.estado !== estadoFiltro) {
       return false;
     }
+    if (generoFiltro !== "todos" && p.genero !== generoFiltro) return false;
     if (expFiltro !== "todas" && p.exp !== expFiltro) return false;
     if (b1Filtro !== "todos" && p.b1 !== b1Filtro) return false;
     if (edadMin && (p.edad == null || p.edad < edadMin)) return false;
@@ -1530,7 +1571,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   let deb;
   const redibujar = () => { cardsLimit = MAX_CARDS; renderMapa(); };
   if ($("mapSearchInput")) $("mapSearchInput").addEventListener("input", () => { clearTimeout(deb); deb = setTimeout(redibujar, 250); });
-  ["mapAreaFilter", "mapCercaFilter", "mapRadioFilter", "mapPuestoFilter", "mapExpFilter", "mapEstudiaFilter", "mapTrabajaFilter",
+  ["mapAreaFilter", "mapCercaFilter", "mapRadioFilter", "mapPuestoFilter", "mapExpFilter", "mapGeneroFilter", "mapEstudiaFilter", "mapTrabajaFilter",
     "mapB1Filter", "mapFechaDesde", "mapFechaHasta", "mapEdadMin", "mapEdadMax", "mapUbicFilter"].forEach(i => { if ($(i)) $(i).addEventListener("change", redibujar); });
 
   if ($("mapZonaFilter")) {
@@ -1568,6 +1609,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       if ($("mapRadioFilter")) $("mapRadioFilter").value = "3";
       if ($("mapPuestoFilter")) $("mapPuestoFilter").value = "todos";
       if ($("mapExpFilter")) $("mapExpFilter").value = "todas";
+      if ($("mapGeneroFilter")) $("mapGeneroFilter").value = "todos";
       if ($("mapEstudiaFilter")) $("mapEstudiaFilter").value = "todos";
       if ($("mapTrabajaFilter")) $("mapTrabajaFilter").value = "todos";
       if ($("mapB1Filter")) $("mapB1Filter").value = "todos";
@@ -1582,7 +1624,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   if ($("localesZonaFilter")) $("localesZonaFilter").addEventListener("change", renderLocalesTab);
   if ($("localesTipoFilter")) $("localesTipoFilter").addEventListener("change", renderLocalesTab);
   if ($("localesSearchInput")) $("localesSearchInput").addEventListener("input", renderLocalesTab);
-  ["localDetalleModo", "localDetalleEstado", "localDetalleExp", "localDetalleB1", "localDetalleEdadMin", "localDetalleEdadMax",
+  ["localDetalleModo", "localDetalleEstado", "localDetalleGenero", "localDetalleExp", "localDetalleB1", "localDetalleEdadMin", "localDetalleEdadMax",
     "localDetalleFechaDesde", "localDetalleFechaHasta"].forEach(id => {
     if ($(id)) $(id).addEventListener("change", renderDetalleLocal);
   });
