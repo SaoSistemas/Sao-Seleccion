@@ -122,10 +122,16 @@
           </div>
 
           <details class="filters-more">
-            <summary>Más filtros (puesto, experiencia, edad...)</summary>
+            <summary>Más filtros (puesto, experiencia, edad, género...)</summary>
             <div class="filters-grid">
               <select id="mapPuestoFilter"><option value="todos">Cualquier puesto de interés</option></select>
               <select id="mapExpFilter"><option value="todas">Cualquier experiencia</option></select>
+              <select id="mapGeneroFilter">
+                <option value="todos">Género: indistinto</option>
+                <option value="femenino">Femenino</option>
+                <option value="masculino">Masculino</option>
+                <option value="sin_determinar">Sin determinar</option>
+              </select>
               <select id="mapEstudiaFilter">
                 <option value="todos">Estudia: indistinto</option>
                 <option value="Sí">Estudia: sí</option>
@@ -247,6 +253,15 @@
                 <option value="Entrevista">En entrevista</option>
                 <option value="Contratado">✅ Contratados</option>
                 <option value="todos">Todos</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:0.7rem; color:var(--text-dim); display:block; margin-bottom:3px;">Género:</label>
+              <select id="localDetalleGenero">
+                <option value="todos">Indistinto</option>
+                <option value="femenino">Femenino</option>
+                <option value="masculino">Masculino</option>
+                <option value="sin_determinar">Sin determinar</option>
               </select>
             </div>
             <div>
