@@ -1,5 +1,5 @@
 // =====================================================================================
-// SÃO — Portal de Selección y RRHH (app.js) · v6.3 (Roles Gerentes/RRHH + Fix Fecha)
+// SÃO — Portal de Selección y RRHH (app.js) 
 // =====================================================================================
 
 const WEBAPP_BASE = "https://script.google.com/macros/s/AKfycbwHPydrAHrXj4m2z-kBJRe0PQzkQ3gsfzRvVIKl_FR09tKCeoP5M0HDGhui6kkqJMOi/exec";
@@ -15,10 +15,30 @@ const GEO_CUOTA_KEY = "sao_geo_cuota_v1";
 const GEO_PAUSA_MS = 60 * 60 * 1000; // si se agota la cuota de Google, se reintenta recién pasada 1 hora
 let geoPausaHasta = (function () { try { return parseInt(localStorage.getItem(GEO_CUOTA_KEY) || "0", 10) || 0; } catch (e) { return 0; } })();
 
-const ESTADOS_ACTIVOS = ["Pendiente", "Recomendado", "Entrevista"];
-const NOMBRE_ESTADO = { Pendiente: "Pendiente", Recomendado: "Recomendado", Entrevista: "Entrevista", NoGusto: "No gustó", Contratado: "Contratado", Rechazado: "Rechazado" };
-const COLOR_ESTADO = { Pendiente: "#7f8c8d", Recomendado: "#f1c40f", Entrevista: "#3498db", NoGusto: "#e67e22", Contratado: "#2ecc71", Rechazado: "#e74c3c" };
+const ESTADOS_ACTIVOS = ["Pendiente", "Recomendado", "CandidatoAContratar", "Entrevista"];
+const NOMBRE_ESTADO = {
+  Pendiente: "Pendiente",
+  Recomendado: "Recomendado",
+  CandidatoAContratar: "Candidato a contratar",
+  Entrevista: "Entrevista",
+  NoGusto: "No gustó",
+  Contratado: "Contratado",
+  Rechazado: "Rechazado"
+};
+const COLOR_ESTADO = {
+  Pendiente: "#7f8c8d",
+  Recomendado: "#f1c40f",
+  CandidatoAContratar: "#9b59b6",
+  Entrevista: "#3498db",
+  NoGusto: "#e67e22",
+  Contratado: "#2ecc71",
+  Rechazado: "#e74c3c"
+};
 const SECTORES = { locales: "Locales", produccion: "Producción", logistica: "Logística" };
+
+function normalizarEstado(est) {
+  return est === "EnReserva" ? "CandidatoAContratar" : (est || "Pendiente");
+}
 
 const LOCALES_SAO = [
   // Fábricas y Centros Logísticos (misma coordenada exacta que Alfar y San Isidro)
@@ -783,9 +803,9 @@ function construirPersonas() {
 
     p.texto = sinTildes([p.nombre, p.puesto, p.carrera, p.dondeEst, p.dondeTrab, p.dir, p.tel, p.email, p.locales, p.expForm, p.notas].join(" "));
     const st = estadosServidor[id];
-    p.estado = (st && st.estado) || "Pendiente";
+    p.estado = normalizarEstado((st && st.estado) || "Pendiente");
     p.nota = (st && st.nota) || "";
-    if (pendientes[id]) { p.estado = pendientes[id].estado; p.nota = pendientes[id].nota; }
+    if (pendientes[id]) { p.estado = normalizarEstado(pendientes[id].estado); p.nota = pendientes[id].nota; }
     p.dias = Math.floor((ahora - p.lastTs) / 86400000);
     personas.push(p);
     porId.set(id, p);
@@ -891,7 +911,7 @@ function reintentarGuardados() { enviarPendientes(true); }
 function setEstado(id, estado, nota) {
   const p = porId.get(id);
   if (!p) return;
-  p.estado = estado;
+  p.estado = normalizarEstado(estado);
   if (nota !== undefined) p.nota = nota;
   pendientes[id] = { id, estado: p.estado, nota: p.nota || "" };
   guardarPend();
@@ -1167,7 +1187,7 @@ function renderPipeline() {
   const base = personas.filter(p =>
     (!txt || p.texto.includes(txt)) && (area === "todas" || p.sector === area) && (loc === "todos" || p.localesIds.includes(loc)))
     .sort((a, b) => b.lastTs - a.lastTs);
-  ["Pendiente", "Recomendado", "Entrevista", "Contratado"].forEach(est => {
+  ["Pendiente", "Recomendado", "CandidatoAContratar", "Entrevista", "Contratado"].forEach(est => {
     const items = base.filter(p => p.estado === est);
     if ($("count-" + est)) $("count-" + est).textContent = items.length;
     const col = $("col-items-" + est);
@@ -1381,6 +1401,7 @@ function renderKpis() {
   set("kpiSinUbicar", activos.filter(p => !ubicacion(p)).length);
   set("kpiPendientes", cuenta("Pendiente"));
   set("kpiRecomendados", cuenta("Recomendado"));
+  set("kpiCandidatoAContratar", cuenta("CandidatoAContratar"));
   set("kpiEntrevistas", cuenta("Entrevista"));
   set("kpiContratados", cuenta("Contratado"));
   set("kpiNoGustaron", cuenta("NoGusto"));
@@ -1391,7 +1412,7 @@ function renderKpis() {
       const g = personas.filter(p => p.sector === s);
       const c = est => g.filter(p => p.estado === est).length;
       return "<tr><td>" + SECTORES[s] + "</td><td>" + g.length + "</td><td>" + g.filter(p => ESTADOS_ACTIVOS.includes(p.estado)).length +
-        "</td><td>" + c("Recomendado") + "</td><td>" + c("Entrevista") + "</td><td>" + c("Contratado") + "</td></tr>";
+        "</td><td>" + c("Recomendado") + "</td><td>" + c("CandidatoAContratar") + "</td><td>" + c("Entrevista") + "</td><td>" + c("Contratado") + "</td></tr>";
     }).join("");
   }
 
