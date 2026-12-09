@@ -173,8 +173,9 @@
           </details>
 
           <div class="quick-status-chips">
-            <button class="chip active" data-status="activos" title="Pendientes, recomendados y en entrevista">Activos</button>
+            <button class="chip active" data-status="activos" title="Pendientes, recomendados, candidato a contratar y en entrevista">Activos</button>
             <button class="chip" data-status="Recomendado">⭐ Recomendados</button>
+            <button class="chip" data-status="CandidatoAContratar">📌 Candidato a contratar</button>
             <button class="chip" data-status="Pendiente">Pendientes</button>
             <button class="chip" data-status="Entrevista">En proceso</button>
             <button class="chip" data-status="todos">Todos</button>
@@ -249,6 +250,7 @@
               <select id="localDetalleEstado">
                 <option value="activos">Solo activos</option>
                 <option value="Recomendado">⭐ Recomendados</option>
+                <option value="CandidatoAContratar">📌 Candidato a contratar</option>
                 <option value="Pendiente">Pendientes</option>
                 <option value="Entrevista">En entrevista</option>
                 <option value="Contratado">✅ Contratados</option>
@@ -329,6 +331,10 @@
           <div class="col-items" id="col-items-Recomendado"></div>
         </div>
         <div class="kanban-col">
+          <div class="col-title col-candidato-a-contratar"><span>📌 Candidato a contratar</span><span class="col-count" id="count-CandidatoAContratar">0</span></div>
+          <div class="col-items" id="col-items-CandidatoAContratar"></div>
+        </div>
+        <div class="kanban-col">
           <div class="col-title col-entrevista"><span>En Entrevista</span><span class="col-count" id="count-Entrevista">0</span></div>
           <div class="col-items" id="col-items-Entrevista"></div>
         </div>
@@ -352,6 +358,7 @@
           <div class="kpi-card"><h4>Activos sin ubicar en el mapa</h4><span class="kpi-val" id="kpiSinUbicar">0</span></div>
           <div class="kpi-card"><h4>Pendientes</h4><span class="kpi-val" id="kpiPendientes">0</span></div>
           <div class="kpi-card highlight-gold"><h4>⭐ Recomendados</h4><span class="kpi-val" id="kpiRecomendados">0</span></div>
+          <div class="kpi-card highlight-purple"><h4>📌 Candidato a contratar</h4><span class="kpi-val" id="kpiCandidatoAContratar">0</span></div>
           <div class="kpi-card highlight-blue"><h4>En entrevista</h4><span class="kpi-val" id="kpiEntrevistas">0</span></div>
           <div class="kpi-card highlight-green"><h4>Contratados</h4><span class="kpi-val" id="kpiContratados">0</span></div>
           <div class="kpi-card highlight-orange"><h4>Entrevistados (no gustó)</h4><span class="kpi-val" id="kpiNoGustaron">0</span></div>
@@ -362,7 +369,7 @@
           <div class="table-container">
             <div class="table-header"><h3>Por sector</h3></div>
             <table class="styled-table">
-              <thead><tr><th>Sector</th><th>Personas</th><th>Activos</th><th>Recomendados</th><th>En entrevista</th><th>Contratados</th></tr></thead>
+              <thead><tr><th>Sector</th><th>Personas</th><th>Activos</th><th>Recomendados</th><th>Candidato a contratar</th><th>En entrevista</th><th>Contratados</th></tr></thead>
               <tbody id="kpiSectoresBody"></tbody>
             </table>
           </div>
@@ -492,6 +499,7 @@
             <label class="form-lbl">Estado inicial</label>
             <select id="newEstado">
               <option value="Recomendado" selected>⭐ Recomendado (Referido)</option>
+              <option value="CandidatoAContratar">📌 Candidato a contratar</option>
               <option value="Pendiente">Pendiente</option>
               <option value="Entrevista">En Entrevista</option>
             </select>
@@ -562,6 +570,7 @@
           <select id="modalStateSelect">
             <option value="Pendiente">Pendiente</option>
             <option value="Recomendado">⭐ Recomendado</option>
+            <option value="CandidatoAContratar">📌 Candidato a contratar</option>
             <option value="Entrevista">En Entrevista</option>
             <option value="NoGusto">Entrevistado (No gustó)</option>
             <option value="Contratado">✅ Contratado</option>

@@ -11,6 +11,7 @@
   /* Estados */
   --st-pendiente: #7f8c8d;
   --st-recomendado: #f1c40f;
+  --st-candidato: #9b59b6;
   --st-entrevista: #3498db;
   --st-nogusto: #e67e22;
   --st-contratado: #2ecc71;
@@ -234,13 +235,14 @@ input:focus, select:focus, textarea:focus { border-color: var(--primary-gold); }
 .cv-card-item[draggable="true"] { cursor: grab; }
 .cv-card-item.dragging { opacity: 0.35; border: 1px dashed var(--primary-gold); cursor: grabbing; }
 
-.cv-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.cv-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 6px; }
 .cv-card-title { font-weight: 600; font-size: 0.92rem; }
 
 .badge { font-size: 0.65rem; padding: 2px 6px; border-radius: 4px; font-weight: 700; text-transform: uppercase; }
 .badge-repetido { background: #c0392b; color: #fff; margin-left: 4px; }
 .badge-Pendiente { background: var(--st-pendiente); color:#fff; }
 .badge-Recomendado { background: var(--st-recomendado); color: #000; }
+.badge-CandidatoAContratar { background: var(--st-candidato); color: #fff; }
 .badge-Entrevista { background: var(--st-entrevista); color:#fff; }
 .badge-NoGusto { background: var(--st-nogusto); color:#fff; }
 .badge-Contratado { background: var(--st-contratado); color: #000; }
@@ -254,7 +256,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--primary-gold); }
 #pantalla-pipeline { flex-direction: column; padding: 24px; overflow-y: auto; }
 .pipeline-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
 .pipeline-filters { display: flex; gap: 12px; width: 620px; max-width: 100%; }
-.kanban-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; flex: 1; }
+.kanban-board { display: grid; grid-template-columns: repeat(5, minmax(220px, 1fr)); gap: 14px; flex: 1; overflow-x: auto; }
 .kanban-col { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; display: flex; flex-direction: column; height: calc(100vh - 170px); transition: 0.2s ease; }
 .kanban-col.drag-over { background: #282828; border-color: var(--primary-gold); }
 
@@ -262,6 +264,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--primary-gold); }
 .col-count { background: rgba(0,0,0,0.3); padding: 2px 7px; border-radius: 10px; font-size: 0.75rem; }
 .col-pendiente { border-top: 3px solid var(--st-pendiente); }
 .col-recomendado { border-top: 3px solid var(--st-recomendado); }
+.col-candidato-a-contratar { border-top: 3px solid var(--st-candidato); }
 .col-entrevista { border-top: 3px solid var(--st-entrevista); }
 .col-contratado { border-top: 3px solid var(--st-contratado); }
 .col-items { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
@@ -273,6 +276,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--primary-gold); }
 .kpi-card h4 { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 8px; }
 .kpi-val { font-size: 2rem; font-weight: 700; color: #fff; }
 .highlight-gold { border-left: 4px solid var(--primary-gold); }
+.highlight-purple { border-left: 4px solid var(--st-candidato); }
 .highlight-blue { border-left: 4px solid var(--st-entrevista); }
 .highlight-green { border-left: 4px solid var(--st-contratado); }
 .highlight-orange { border-left: 4px solid var(--st-nogusto); }
